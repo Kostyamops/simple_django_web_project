@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="heading"><h1>Владельцы</h1><a class="button" href="{% url 'register' %}">Добавить владельца</a></div>
+{% include 'search.html' with placeholder="Имя или фамилия" %}
+<div class="panel">
+<table><thead><tr><th>№</th><th>Фамилия и имя</th><th>Автомобилей за всё время</th></tr></thead>
+<tbody>{% for person in owners %}
+<tr><td>{{ person.pk }}</td><td><a href="{% url 'owner' person.pk %}">{{ person }}</a></td><td>{{ person.car_count }}</td></tr>
+{% empty %}<tr><td colspan="3">Владельцы не найдены</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endblock %}

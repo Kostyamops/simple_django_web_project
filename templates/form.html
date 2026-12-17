@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="panel editor">
+<h1>{{ title }}</h1>
+{% if form.passport_number %}<p>Для учебной демонстрации используйте вымышленные данные.</p>{% endif %}
+<form method="post">{% csrf_token %}
+{{ form.non_field_errors }}
+<div class="fields">{% for field in form %}
+<div {% if field.name == 'address' %}class="wide"{% endif %}>{{ field.label_tag }} {{ field }}
+{% if field.name == 'password1' %}<small>Минимум 8 символов. Используйте буквы и цифры.</small>{% endif %}
+{{ field.errors }}</div>
+{% endfor %}</div>
+<div class="buttons"><button>Сохранить</button><a href="{% url cancel %}">Отмена</a></div>
+</form>
+</section>
+{% endblock %}

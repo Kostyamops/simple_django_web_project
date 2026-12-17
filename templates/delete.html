@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel editor">
+<h1>Удалить автомобиль?</h1>
+<p>{{ car }} и вся история владения этим автомобилем будут удалены.</p>
+<form class="buttons" method="post">{% csrf_token %}<button class="remove">Удалить</button><a href="{% url 'car' car.pk %}">Отмена</a></form>
+</section>
+{% endblock %}

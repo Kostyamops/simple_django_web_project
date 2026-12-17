@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel editor login">
+<h1>Вход в автореестр</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}"><button>Войти</button></form>
+{% if demo %}
+<h2>Демоаккаунты</h2>
+<button class="light demo" data-name="admin">admin · Garage!2026</button>
+<button class="light demo" data-name="owner2">owner2 · Garage!2026</button>
+<script>
+document.querySelectorAll('.demo').forEach(button => button.onclick = () => {
+    document.getElementById('id_username').value = button.dataset.name;
+    document.getElementById('id_password').value = 'Garage!2026';
+});
+</script>
+{% endif %}
+</section>
+{% endblock %}

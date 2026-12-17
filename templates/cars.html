@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="heading"><h1>Автомобили</h1>{% if user.is_staff %}<a class="button" href="{% url 'car_new' %}">Добавить автомобиль</a>{% endif %}</div>
+{% include 'search.html' with placeholder="Марка, модель или госномер" %}
+<div class="panel">
+<table class="vehicles"><thead><tr><th>Марка и модель</th><th>Госномер</th><th>Цвет</th><th>Текущий владелец</th></tr></thead>
+<tbody>{% for car in cars %}
+<tr>
+<td><a href="{% url 'car' car.pk %}">{{ car.brand }} {{ car.model }}</a></td>
+<td><span class="plate">{{ car.plate }}</span></td>
+<td>{{ car.color|default:"—" }}</td>
+<td>{% if car.current_owner %}<a href="{% url 'owner' car.current_owner %}">{{ car.surname }} {{ car.given }}</a>{% else %}Не указан{% endif %}</td>
+</tr>
+{% empty %}<tr><td colspan="4">Автомобили не найдены</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endblock %}

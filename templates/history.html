@@ -1,0 +1,9 @@
+<div class="heading"><h2>История владения</h2>
+{% if user.is_staff %}<a href="{% url 'admin:project_first_app_ownership_add' %}?{% if car %}car={{ car.pk }}{% else %}owner={{ person.pk }}{% endif %}">Добавить период</a>{% endif %}</div>
+<div class="panel">
+<table><thead><tr><th>{% if car %}Владелец{% else %}Автомобиль{% endif %}</th><th>Начало</th><th>Окончание</th></tr></thead>
+<tbody>{% for period in periods %}
+<tr><td>{% if car %}<a href="{% url 'owner' period.owner_id %}">{{ period.owner }}</a>{% else %}<a href="{% url 'car' period.car_id %}">{{ period.car }}</a>{% endif %}</td>
+<td>{{ period.start|date:"d.m.Y H:i" }}</td><td>{{ period.end|date:"d.m.Y H:i"|default:"По настоящее время" }}</td></tr>
+{% empty %}<tr><td colspan="3">Периодов владения пока нет</td></tr>{% endfor %}</tbody></table>
+</div>

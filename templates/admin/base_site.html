@@ -1,0 +1,8 @@
+{% extends "admin/base_site.html" %}
+{% block extrastyle %}{{ block.super }}
+<style>
+:root{--primary:#08786e;--secondary:#075e57;--accent:#fff;--link-fg:#08786e;--button-bg:#08786e;--default-button-bg:#075e57;--breadcrumbs-bg:#08786e}
+#branding h1{font-weight:600;letter-spacing:-.5px}
+input[type=submit],.button{border-radius:7px}
+</style>
+{% endblock %}

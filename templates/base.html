@@ -1,0 +1,29 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Автореестр{% endblock %} · ИТМО</title>
+  <link rel="stylesheet" href="{% static 'registry.css' %}">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="/">Автореестр</a>
+  <nav>
+    <a href="/" {% if request.path == '/' or '/car/' in request.path %}aria-current="page"{% endif %}>Автомобили</a>
+    <a href="{% url 'owners' %}" {% if '/owner' in request.path %}aria-current="page"{% endif %}>Владельцы</a>
+    {% if user.is_staff %}<a href="/admin/">Управление</a>{% endif %}
+  </nav>
+  <div class="account">
+    {% if user.is_authenticated %}
+      <a href="{% url 'owner' user.pk %}">{{ user.username }}</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="light">Выйти</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Войти</a><a class="button" href="{% url 'register' %}">Регистрация</a>
+    {% endif %}
+  </div>
+</div></header>
+<main class="wrap">{% block content %}{% endblock %}</main>
+<footer class="wrap">ИТМО · Практические работы 2.1–2.3 · Константин Грицкевич, K3341</footer>
+</body></html>

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ car }}{% endblock %}
+{% block content %}
+<a href="/">← Автомобили</a>
+<div class="heading">
+  <h1>{{ car.brand }} {{ car.model }}</h1>
+  {% if user.is_staff %}<div class="buttons"><a class="button light" href="{% url 'car_edit' car.pk %}">Изменить</a>
+  <a class="button light danger" href="{% url 'car_delete' car.pk %}">Удалить</a></div>{% endif %}
+</div>
+<span class="plate">{{ car.plate }}</span> · {{ car.color|default:"Цвет не указан" }}
+{% include 'history.html' %}
+{% endblock %}
